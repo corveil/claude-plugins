@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "corveil": {
+      "type": "http",
+      "url": "${CORVEIL_URL:-https://corveil.io}/mcp?ns=ontology,enforce,gateway",
+      "headersHelper": "corveil connect claude-code mcp-headers"
+    }
+  }
+}

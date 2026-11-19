@@ -1,0 +1,16 @@
+{
+  "name": "corveil",
+  "displayName": "Corveil",
+  "version": "0.1.0",
+  "description": "Start a Corveil free trial without leaving Claude Code. /corveil:connect signs you in (or up) in the browser, saves a Corveil key to your Corveil CLI profile, and routes Claude Code through Corveil while you keep using your own Claude login, so your usage shows up in Corveil right away.",
+  "author": {
+    "name": "Corveil"
+  },
+  "homepage": "https://corveil.com",
+  "keywords": [
+    "corveil",
+    "gateway",
+    "observability",
+    "guardrails"
+  ]
+}

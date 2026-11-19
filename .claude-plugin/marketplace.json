@@ -1,0 +1,15 @@
+{
+  "name": "corveil",
+  "owner": {
+    "name": "Corveil",
+    "url": "https://corveil.com"
+  },
+  "description": "Corveil plugins for Claude Code.",
+  "plugins": [
+    {
+      "name": "corveil",
+      "source": "./corveil",
+      "description": "Start a Corveil free trial from Claude Code and route Claude Code through Corveil, so your own usage shows up in Corveil right away."
+    }
+  ]
+}
