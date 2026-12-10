@@ -27,6 +27,7 @@ Then:
 ```text
 /corveil:connect --signup     # new to Corveil: start a free trial
 /corveil:connect              # already have an account: sign in
+/corveil:connect --no-gateway # already using LiteLLM or another proxy: keep it
 /corveil:status
 ```
 

@@ -9,6 +9,7 @@ right away. The plugin is a thin wrapper around the `corveil` CLI's
 /plugin install corveil@corveil
 /corveil:connect --signup     # new to Corveil: sign up in the browser, open the emailed link in the same browser
 /corveil:connect              # existing account: sign in in the browser
+/corveil:connect --no-gateway # already using LiteLLM or another proxy: keep it, add Corveil's MCP tools
 /corveil:status
 /corveil:disconnect
 ```
@@ -37,8 +38,33 @@ New Claude Code sessions then go through Corveil. The plugin's Corveil MCP
 server uses the same key via `corveil connect claude-code mcp-headers`, and only
 sends it to the Corveil that issued it.
 
-`/corveil:disconnect` removes those settings. The key stays active; revoke it
-under Settings > API Keys.
+## Two modes
+
+| mode | command | Claude Code's requests | Corveil MCP tools |
+|---|---|---|---|
+| `gateway` (default) | `/corveil:connect` | go through Corveil | yes |
+| `mcp_only` | `/corveil:connect --no-gateway` | stay where they were (your own proxy, or Anthropic) | yes |
+
+**Already using a proxy?** If `ANTHROPIC_BASE_URL` already points somewhere
+other than Corveil (a LiteLLM proxy, for example, set in Claude Code's settings
+or your shell), `/corveil:connect` changes nothing and reports
+`proxy_detected` with the proxy's host, before any browser opens. Then choose:
+
+- `--no-gateway` keeps your proxy. Connect signs in and saves the key as
+  above, but writes only `CORVEIL_URL` into Claude Code's settings;
+  `ANTHROPIC_BASE_URL` and `ANTHROPIC_CUSTOM_HEADERS` stay exactly as they were.
+  If your proxy has a Corveil integration (LiteLLM's Corveil callback, for
+  example), your sessions reach Corveil through it.
+- `--force` replaces your proxy and routes Claude Code through Corveil. If
+  the proxy's key is in `ANTHROPIC_AUTH_TOKEN`, `ANTHROPIC_API_KEY` or
+  `ANTHROPIC_CUSTOM_HEADERS`, remove it, or Claude Code sends it to Corveil.
+
+`--no-gateway` after a normal connect switches it to MCP only.
+`/corveil:status` shows which mode is in effect.
+
+`/corveil:disconnect` removes those settings. In `mcp_only` mode that is only
+`CORVEIL_URL`, so your proxy settings stay as they were. The key stays active;
+revoke it under Settings > API Keys.
 
 Claude Code CLI only (Desktop, claude.ai and Cowork don't run plugin commands
 this way).
