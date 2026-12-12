@@ -64,7 +64,14 @@ or your shell), `/corveil:connect` changes nothing and reports
 
 `/corveil:disconnect` removes those settings. In `mcp_only` mode that is only
 `CORVEIL_URL`, so your proxy settings stay as they were. The key stays active;
-revoke it under Settings > API Keys.
+revoke it under People & Access > API Keys.
 
 Claude Code CLI only (Desktop, claude.ai and Cowork don't run plugin commands
 this way).
+
+**Claude Code's sandbox:** with the sandbox on, commands can't write
+`~/.config/corveil` or `~/.claude/settings.json`, so `/corveil:connect` and
+`/corveil:disconnect` stop before changing anything and give you the command
+to run in a regular terminal instead (`corveil connect claude-code`, or
+`corveil connect claude-code disconnect`). Start a new Claude Code session
+afterwards.
